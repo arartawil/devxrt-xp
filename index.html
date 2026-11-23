@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEVXRT XP</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Press+Start+2P&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="logo.png" alt="DEVXRT">
+
+  <!-- loading -->
+  <section id="v-load"><div class="spin"></div></section>
+
+  <!-- step 1: student id -->
+  <section id="v-id" class="hide" style="width:100%">
+    <div class="tag">PLAYER REGISTRATION</div>
+    <h1>سجّل <span class="g">دخولك</span></h1>
+    <p class="sub">أول مرة بس، بعدها بتمسح الكود وخلص 🎮</p>
+    <div class="card">
+      <label for="sid">الرقم الجامعي</label>
+      <input id="sid" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="2022xxxxx">
+      <button class="btn" id="b-look">التالي ▶</button>
+      <div class="err" id="e-id"></div>
+    </div>
+  </section>
+
+  <!-- step 2: confirm -->
+  <section id="v-confirm" class="hide" style="width:100%">
+    <div class="tag">IS THIS YOU?</div>
+    <h1>أهلًا <span class="g" id="c-name"></span>!</h1>
+    <div class="card pink">
+      <div style="font-weight:700" id="c-major"></div>
+      <div class="mail" id="c-mail"></div>
+      <button class="btn" id="b-yes">أيوا، هاد أنا ✔</button>
+      <button class="btn ghost" id="b-no">لا، رجوع</button>
+      <div class="err" id="e-confirm"></div>
+    </div>
+  </section>
+
+  <!-- success -->
+  <section id="v-ok" class="hide" style="width:100%">
+    <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#151715" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="ok-title"></h1>
+    <p class="sub" id="ok-sub"></p>
+    <div class="plus" id="ok-plus"></div>
+    <div class="stats">
+      <div class="stat"><b id="s-pts">0</b><span>نقاطك</span></div>
+      <div class="stat"><b id="s-rank">-</b><span>ترتيبك</span></div>
+      <div class="stat"><b id="s-ws">0</b><span>ورشات</span></div>
+    </div>
+    <p class="muted" id="ok-hint"></p>
+    <a class="link" href="leaderboard.html">🏆 لوحة المتصدرين</a>
+  </section>
+
+  <!-- profile (no code) -->
+  <section id="v-me" class="hide" style="width:100%">
+    <div class="tag">PLAYER PROFILE</div>
+    <h1>أهلًا <span class="g" id="m-name"></span></h1>
+    <p class="sub" id="m-major"></p>
+    <div class="stats">
+      <div class="stat"><b id="m-pts">0</b><span>نقاطك</span></div>
+      <div class="stat"><b id="m-rank">-</b><span>ترتيبك</span></div>
+      <div class="stat"><b id="m-ws">0</b><span>ورشات</span></div>
+    </div>
+    <p class="muted">بكل ورشة امسح كود البداية وكود النهاية عشان تاخذ نقاط الحضور الكاملة. الأعلى بالنقاط آخر الفصل بياخذ الجائزة الكبرى 🏆</p>
+    <a class="link" href="leaderboard.html">🏆 لوحة المتصدرين</a>
+  </section>
+
+  <!-- message -->
+  <section id="v-msg" class="hide" style="width:100%">
+    <div class="tag" id="msg-tag">DEVXRT XP</div>
+    <h1 id="msg-title"></h1>
+    <p class="sub" id="msg-sub"></p>
+    <a class="link" href="leaderboard.html">🏆 لوحة المتصدرين</a>
+  </section>
+
+  <footer>DEVXRT · ASU · Faculty of IT</footer>
+</div>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const views = ['v-load','v-id','v-confirm','v-ok','v-me','v-msg'];
+function show(v){ views.forEach(x => $(x).classList.toggle('hide', x !== v)); }
+const ERR = {
+  expired_code: 'انتهت صلاحية الكود ⏱️ امسح الكود الجديد اللي على الشاشة.',
+  bad_code: 'الكود مش صحيح أو الورشة مش مفعّلة. امسح الكود اللي على الشاشة.',
+  not_found: 'الرقم الجامعي مش موجود ضمن طلاب كلية تكنولوجيا المعلومات. تأكد منه.',
+  already_registered: 'هاد الرقم مسجّل على جهاز ثاني. راجع مشرف النادي.',
+  device_taken: 'هاد الجهاز مسجّل لطالب ثاني.',
+  unknown_device: 'جهازك مش مسجّل. امسح الكود من جديد وسجّل.',
+  network: 'في مشكلة بالاتصال، جرّب كمان مرة.',
+  server: 'صار خطأ، جرّب كمان مرة.'
+};
+const errText = e => ERR[e] || ERR.server;
+
+// read and immediately hide the scanned code from the URL
+const params = new URLSearchParams(location.search);
+const CODE = params.get('c');
+if (CODE) history.replaceState(null, '', location.pathname);
+let token = store.get('devxrt_token');
+let pendingId = null;
+
+function message(title, sub, tag){ $('msg-title').textContent = title; $('msg-sub').textContent = sub || ''; $('msg-tag').textContent = tag || 'DEVXRT XP'; show('v-msg'); }
+
+function success(r){
+  const full = r.phase === 'OUT';
+  $('ok-title').textContent = r.already ? 'مسجّل من قبل ✌️' : (full ? 'حضور كامل! 🎉' : 'تم تسجيل حضورك!');
+  $('ok-sub').textContent = (r.firstName ? r.firstName + ' · ' : '') + (r.workshop || '');
+  $('ok-plus').textContent = r.already ? '' : (full ? 'MISSION COMPLETE' : 'CHECK-IN ✔');
+  $('s-pts').textContent = r.points; $('s-rank').textContent = r.rank ? '#' + r.rank : '-'; $('s-ws').textContent = r.workshops != null ? r.workshops : '—';
+  $('ok-hint').textContent = full ? 'نقاط الحضور الكاملة انضافتلك. شوفك بالورشة الجاية!' : 'لا تنسى تمسح كود النهاية آخر الورشة عشان تاخذ النقاط كاملة 🔥';
+  show('v-ok');
+}
+
+async function doCheckin(){
+  show('v-load');
+  const r = await api('checkin', { token, code: CODE });
+  if (r.ok) return success(r);
+  if (r.error === 'unknown_device') { store.del('devxrt_token'); token = null; return show('v-id'); }
+  message('أوبس!', errText(r.error), 'ERROR');
+}
+
+async function profile(){
+  show('v-load');
+  const r = await api('me', { token });
+  if (!r.ok) { if (r.error === 'unknown_device') { store.del('devxrt_token'); } return message('امسح الكود بالورشة', 'افتح الكاميرا وامسح الكود اللي على الشاشة عشان تسجل حضورك وتجمع نقاط 🎮', 'DEVXRT XP'); }
+  $('m-name').textContent = r.firstName; $('m-major').textContent = r.major;
+  $('m-pts').textContent = r.points; $('m-rank').textContent = r.rank ? '#' + r.rank : '-'; $('m-ws').textContent = r.workshops;
+  show('v-me');
+}
+
+$('b-look').onclick = async () => {
+  const id = $('sid').value.replace(/\D/g, '');
+  $('e-id').textContent = '';
+  if (id.length < 8) { $('e-id').textContent = 'اكتب رقمك الجامعي كامل.'; return; }
+  $('b-look').disabled = true;
+  const r = await api('lookup', { id });
+  $('b-look').disabled = false;
+  if (!r.ok) { $('e-id').textContent = errText(r.error); return; }
+  pendingId = id;
+  $('c-name').textContent = r.firstName; $('c-major').textContent = r.major; $('c-mail').textContent = r.email;
+  $('e-confirm').textContent = '';
+  show('v-confirm');
+};
+$('sid').addEventListener('keydown', e => { if (e.key === 'Enter') $('b-look').click(); });
+$('b-no').onclick = () => { pendingId = null; $('sid').value = ''; show('v-id'); };
+$('b-yes').onclick = async () => {
+  $('b-yes').disabled = true;
+  const r = await api('register', { id: pendingId, code: CODE });
+  $('b-yes').disabled = false;
+  if (!r.ok) { $('e-confirm').textContent = errText(r.error); return; }
+  token = r.token; store.set('devxrt_token', token);
+  success(r);
+};
+
+(function start(){
+  if (!window.DEVXRT_API || DEVXRT_API.indexOf('http') !== 0) return message('الموقع قيد التجهيز', 'رابط الخادم مش مضبوط بعد.', 'SETUP');
+  if (CODE && token) return doCheckin();
+  if (CODE && !token) return show('v-id');
+  if (token) return profile();
+  message('امسح الكود بالورشة', 'افتح الكاميرا وامسح الكود اللي على الشاشة عشان تسجل حضورك وتجمع نقاط 🎮', 'DEVXRT XP');
+})();
+</script>
+</body>
+</html>

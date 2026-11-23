@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DEVXRT XP · Admin</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Press+Start+2P&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.adm{max-width:1200px;margin:0 auto;padding:24px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top img{width:150px}
+select{font:700 16px Cairo;padding:10px;background:#0f110f;color:#fff;border:3px solid #3a3f3a}
+.seg{display:flex}.seg button{font:900 16px Cairo;padding:10px 22px;border:0;background:#3a3f3a;color:#fff;cursor:pointer}
+.seg button.on{background:var(--g);color:var(--ink)}.seg button.on.out{background:var(--p);color:#fff}
+.main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:20px}
+.qrbox{background:var(--panel);padding:26px;text-align:center;border-top:8px solid var(--g)}
+.qrbox.out{border-top-color:var(--p)}
+#qr{background:#fff;padding:18px;display:inline-block;margin:10px 0}
+#qr img,#qr canvas{display:block;width:min(56vh,440px)!important;height:auto!important}
+.phase{font-family:'Saira Stencil One';font-size:44px}
+.bar{height:10px;background:#3a3f3a;margin-top:10px}.bar i{display:block;height:100%;background:var(--g);transition:width 1s linear}
+.num{display:flex;gap:12px}.num div{flex:1;background:var(--panel);padding:16px;text-align:center}
+.num b{display:block;font-family:'Saira Stencil One';font-size:46px;color:var(--g)}.num div:nth-child(2) b{color:var(--p)}
+.side h3{font-family:'Press Start 2P';font-size:12px;color:var(--y);margin:22px 0 10px;direction:ltr;text-align:left}
+.feed div{background:var(--panel);padding:8px 12px;margin:5px 0;display:flex;justify-content:space-between}
+.form{background:var(--panel);padding:14px}.form input{font-size:16px;padding:10px;margin-bottom:8px;letter-spacing:0}
+.form .btn{margin-top:4px;padding:11px;font-size:16px}
+#login{max-width:380px;margin:12vh auto;text-align:center}
+@media(max-width:860px){.main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="login" class="hide">
+  <img src="logo.png" style="width:180px;margin-bottom:16px">
+  <div class="card"><label>كلمة سر المشرف</label><input id="pw" type="password" style="letter-spacing:4px"><button class="btn" id="b-login">دخول</button><div class="err" id="e-login"></div></div>
+</div>
+
+<div id="app" class="adm hide">
+  <div class="top">
+    <img src="logo.png">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <select id="ws"></select>
+      <div class="seg"><button id="p-in" class="on">▶ كود البداية</button><button id="p-out">■ كود النهاية</button></div>
+      <a class="btn ghost" style="width:auto;margin:0;padding:10px 18px;text-decoration:none" href="leaderboard.html" target="_blank">🏆 المتصدرين</a>
+    </div>
+  </div>
+  <div class="main">
+    <div class="qrbox" id="qrbox">
+      <div class="phase" id="ph-title">CHECK-IN</div>
+      <div class="sub" style="margin:4px 0 0">امسح الكود بكاميرا جوالك لتسجيل الحضور</div>
+      <div id="qr"></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="muted" id="ws-title"></div>
+    </div>
+    <div class="side">
+      <div class="num"><div><b id="n-in">0</b><span>سجلوا دخول</span></div><div><b id="n-out">0</b><span>سجلوا خروج</span></div></div>
+      <h3>LIVE FEED</h3>
+      <div class="feed" id="feed"></div>
+      <h3>BONUS POINTS (KAHOOT)</h3>
+      <div class="form">
+        <input id="bn-id" placeholder="الرقم الجامعي" inputmode="numeric">
+        <input id="bn-pts" placeholder="النقاط (مثلا 30)" inputmode="numeric">
+        <input id="bn-why" placeholder="السبب (مثلا كاهوت المركز الأول)">
+        <button class="btn" id="b-bonus">إضافة نقاط</button>
+        <div class="err" id="e-bonus"></div>
+      </div>
+      <h3>RESET DEVICE</h3>
+      <div class="form">
+        <input id="rs-id" placeholder="الرقم الجامعي (لما يغيّر الطالب جواله)" inputmode="numeric">
+        <button class="btn ghost" id="b-reset">إلغاء ربط الجهاز</button>
+        <div class="err" id="e-reset"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let PW = null, phase = 'IN', lastCode = null, qr = null, timer = null;
+const SITE = new URL('./', location.href).href;
+
+async function login(pw){
+  const r = await api('adminLogin', { password: pw });
+  if (!r.ok) { $('e-login').textContent = r.error === 'auth' ? 'كلمة السر غلط' : 'خطأ بالاتصال'; return false; }
+  PW = pw; try { sessionStorage.setItem('devxrt_pw', pw); } catch(e){}
+  $('ws').innerHTML = r.workshops.map(w => `<option value="${w.id}" ${w.active?'':'disabled'}>${w.id} · ${w.title}${w.active?'':' (غير مفعّلة)'}</option>`).join('');
+  const firstActive = r.workshops.find(w => w.active); if (firstActive) $('ws').value = firstActive.id;
+  $('login').classList.add('hide'); $('app').classList.remove('hide');
+  qr = new QRCode($('qr'), { width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M });
+  tick(); timer = setInterval(tick, 4000);
+  return true;
+}
+async function tick(){
+  const r = await api('adminCode', { password: PW, wid: $('ws').value, phase });
+  if (!r.ok) { $('ws-title').textContent = r.error === 'inactive' ? 'الورشة غير مفعّلة' : 'خطأ: ' + r.error; return; }
+  if (r.code !== lastCode) { lastCode = r.code; qr.clear(); qr.makeCode(SITE + '?c=' + encodeURIComponent(r.code)); }
+  const pct = Math.max(0, Math.min(100, r.msLeft / 300));
+  $('bar').style.transition = 'none'; $('bar').style.width = pct + '%';
+  requestAnimationFrame(() => { $('bar').style.transition = 'width ' + (r.msLeft/1000) + 's linear'; $('bar').style.width = '0%'; });
+  $('n-in').textContent = r.ins; $('n-out').textContent = r.outs;
+  $('feed').innerHTML = r.recent.map(x => `<div><span>${x.name}</span><span style="color:${x.phase==='IN'?'var(--g)':'var(--p)'}">${x.phase==='IN'?'دخول':'خروج'}</span></div>`).join('') || '<div class="muted">لسا ما حدا سجل</div>';
+  $('ws-title').textContent = $('ws').selectedOptions[0] ? $('ws').selectedOptions[0].textContent : '';
+}
+function setPhase(p){
+  phase = p; lastCode = null;
+  $('p-in').classList.toggle('on', p === 'IN'); $('p-out').classList.toggle('on', p === 'OUT'); $('p-out').classList.toggle('out', p === 'OUT');
+  $('qrbox').classList.toggle('out', p === 'OUT');
+  $('ph-title').textContent = p === 'IN' ? 'CHECK-IN' : 'CHECK-OUT';
+  tick();
+}
+$('p-in').onclick = () => setPhase('IN'); $('p-out').onclick = () => setPhase('OUT');
+$('ws').onchange = () => { lastCode = null; tick(); };
+$('b-login').onclick = () => login($('pw').value);
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('b-login').click(); });
+$('b-bonus').onclick = async () => {
+  $('e-bonus').textContent = '...';
+  const r = await api('adminBonus', { password: PW, id: $('bn-id').value.trim(), points: $('bn-pts').value.trim(), reason: $('bn-why').value.trim(), wid: $('ws').value });
+  $('e-bonus').style.color = r.ok ? 'var(--g)' : '';
+  $('e-bonus').textContent = r.ok ? `✔ ${r.name} · المجموع ${r.points}` : (r.error === 'not_found' ? 'الرقم مش موجود' : 'خطأ: ' + r.error);
+  if (r.ok) { $('bn-id').value = ''; }
+};
+$('b-reset').onclick = async () => {
+  const r = await api('adminResetDevice', { password: PW, id: $('rs-id').value.trim() });
+  $('e-reset').style.color = r.ok ? 'var(--g)' : '';
+  $('e-reset').textContent = r.ok ? `✔ تم إلغاء ${r.removed} جهاز` : 'خطأ: ' + r.error;
+};
+(async function(){
+  let saved = null; try { saved = sessionStorage.getItem('devxrt_pw'); } catch(e){}
+  if (saved && await login(saved)) return;
+  $('login').classList.remove('hide');
+})();
+</script>
+</body>
+</html>

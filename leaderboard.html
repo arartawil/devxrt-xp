@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEVXRT XP · Leaderboard</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Press+Start+2P&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap" style="max-width:620px">
+  <img class="logo" src="logo.png" alt="DEVXRT">
+  <div class="tag">SEMESTER LEADERBOARD</div>
+  <h1>لوحة <span class="g">المتصدرين</span></h1>
+  <p class="sub">كل ورشة بتجمعلك نقاط · الأعلى آخر الفصل بياخذ الجائزة الكبرى 🏆</p>
+  <div class="board" id="board"><div class="spin"></div></div>
+  <a class="link" href="./">← صفحتي</a>
+  <footer>DEVXRT · ASU · Faculty of IT</footer>
+</div>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+async function load(){
+  const r = await api('leaderboard', { limit: 30 });
+  const el = document.getElementById('board');
+  if (!r.ok) { el.innerHTML = '<p class="err">ما قدرنا نحمّل اللوحة</p>'; return; }
+  if (!r.board.length) { el.innerHTML = '<p class="muted">لسا ما في نقاط. كون أول واحد! 🎮</p>'; return; }
+  const medal = ['🥇','🥈','🥉'];
+  el.innerHTML = r.board.map(x => `<div class="row ${x.rank<=3?'top'+x.rank:''}"><span class="r">${x.rank<=3?medal[x.rank-1]:'#'+x.rank}</span><span class="n">${x.name}<small>${x.major||''}</small></span><span class="pt">${x.points}</span></div>`).join('');
+}
+load(); setInterval(load, 20000);
+</script>
+</body>
+</html>
