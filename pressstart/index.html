@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Press Start · أسئلة الورشة</title>
+<link rel="icon" href="guests_logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Press+Start+2P&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<style>
+:root{--g:#26bc57;--p:#d32f6d;--y:#ffc43d;--bg:#0b0d0b;--panel:#151815;--ink:#fff;--mut:#9aa39a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,sans-serif;overflow:hidden;
+background-image:linear-gradient(rgba(38,188,87,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(38,188,87,.08) 2px,transparent 2px),radial-gradient(ellipse at 50% 115%,rgba(38,188,87,.32),transparent 60%);
+background-size:70px 70px,70px 70px,100% 100%}
+#app{height:100vh;display:flex;flex-direction:column;align-items:center;padding:2.2vh 3vw;gap:2vh;position:relative}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center}
+.top .logos{display:flex;align-items:center;gap:16px}
+.top img{height:7vh}
+.brand{font-family:'Saira Stencil One';color:var(--g);font-size:4.4vh;letter-spacing:1px;direction:ltr}
+.tools{display:flex;gap:10px}
+.tbtn{font:800 15px Cairo;background:var(--panel);color:#fff;border:2px solid #2d332d;padding:8px 14px;cursor:pointer}
+.tbtn:hover{border-color:var(--g)}
+.count{font-family:'Press Start 2P';font-size:1.4vh;color:var(--y);direction:rtl}
+/* guests */
+.guests{display:flex;gap:4vw;justify-content:center;margin-top:1vh}
+.gst{width:22vh;text-align:center;transition:transform .15s,opacity .15s,filter .15s;opacity:.35;filter:grayscale(.85)}
+.gst .ph{width:22vh;height:22vh;background-size:cover;background-position:center 20%;border:5px solid var(--c);clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);box-shadow:0 0 0 rgba(0,0,0,0)}
+.gst .nm{font-family:'Saira Stencil One';font-size:3.1vh;margin-top:1vh;direction:ltr;color:var(--c)}
+.gst .ti{font-family:'Press Start 2P';font-size:1.05vh;color:var(--mut);margin-top:.6vh;direction:ltr;line-height:1.5}
+.gst.on{opacity:1;filter:none;transform:scale(1.12)}
+.gst.on .ph{filter:drop-shadow(0 0 22px var(--c))}
+.gst.hit{animation:pop .45s cubic-bezier(.2,.85,.25,1)}
+@keyframes pop{0%{transform:scale(1.5)}100%{transform:scale(1.12)}}
+.idle .gst{opacity:1;filter:none}
+/* question */
+.qwrap{flex:1;width:min(1300px,94vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}
+.who{font-weight:900;font-size:3.4vh;color:var(--y);min-height:4.4vh}
+.q{font-weight:900;font-size:clamp(28px,5.6vh,64px);line-height:1.45;text-align:center;text-shadow:0 6px 30px rgba(0,0,0,.8);min-height:16vh;display:flex;align-items:center}
+.q.show{animation:qin .5s cubic-bezier(.2,.85,.25,1)}
+@keyframes qin{0%{opacity:0;transform:translateY(30px) scale(1.06)}100%{opacity:1;transform:none}}
+.tagvs{display:inline-block;background:var(--p);color:#fff;font-size:2.2vh;padding:2px 14px;margin-bottom:1vh}
+.idlemsg .q{font-family:'Saira Stencil One';color:var(--g);font-size:9vh;direction:ltr}
+/* button */
+.next{font:900 3.2vh Cairo;background:var(--g);color:#0b0d0b;border:0;padding:1.6vh 5vw;cursor:pointer;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);box-shadow:0 0 30px rgba(38,188,87,.5);margin-bottom:1vh}
+.next:hover{filter:brightness(1.1)}
+.next:disabled{opacity:.5;cursor:default}
+.hint{font-size:1.6vh;color:var(--mut)}
+/* fx */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+#flash{position:fixed;inset:0;background:#cfefff;opacity:0;pointer-events:none;z-index:6}
+#flash.go{animation:fl .3s ease-out}
+@keyframes fl{0%{opacity:.55}100%{opacity:0}}
+.shake{animation:sh .3s linear}
+@keyframes sh{20%{transform:translate(-10px,6px)}40%{transform:translate(9px,-7px)}60%{transform:translate(-6px,4px)}80%{transform:translate(3px,-2px)}}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:10}
+.modal.open{display:flex}
+.box{background:var(--panel);border-top:6px solid var(--g);width:min(640px,92vw);padding:26px}
+.box h3{font-weight:900;font-size:24px;margin-bottom:14px}
+.box textarea{width:100%;height:120px;font:700 20px Cairo;background:#0b0d0b;color:#fff;border:2px solid #2d332d;padding:12px;resize:none}
+.box .lbl{margin:14px 0 8px;font-weight:800;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:800 16px Cairo;background:#0b0d0b;color:#fff;border:2px solid #2d332d;padding:8px 14px;cursor:pointer}
+.opts button.sel{border-color:var(--y);color:var(--y)}
+.acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.acts button{font:900 18px Cairo;padding:12px 18px;border:0;cursor:pointer}
+.b1{background:var(--g);color:#0b0d0b}.b2{background:var(--y);color:#0b0d0b}.b3{background:#2d332d;color:#fff}
+.err{color:var(--p);font-weight:800;margin-top:8px;min-height:22px}
+</style>
+</head>
+<body>
+<div id="app" class="idle idlemsg">
+  <div class="top">
+    <div class="logos"><img src="devxrt.png" alt="DEVXRT"><img src="guests_logo.png" alt=""><span class="brand">PRESS START</span></div>
+    <div class="count" id="count"></div>
+    <div class="tools">
+      <button class="tbtn" id="b-add" title="إضافة سؤال">➕ سؤال</button>
+      <button class="tbtn" id="b-snd" title="الصوت">🔊</button>
+      <button class="tbtn" id="b-full" title="شاشة كاملة">⛶</button>
+      <button class="tbtn" id="b-reset" title="إعادة كل الأسئلة">↺</button>
+    </div>
+  </div>
+  <div class="guests" id="guests"></div>
+  <div class="qwrap">
+    <div class="who" id="who"></div>
+    <div class="q" id="q">PRESS START</div>
+  </div>
+  <button class="next" id="next">ابدأ ⚡</button>
+  <div class="hint">اكبس الزر أو المسافة للسؤال اللي بعده</div>
+</div>
+<svg id="fx"></svg><div id="flash"></div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3>➕ إضافة سؤال</h3>
+    <textarea id="m-q" placeholder="اكتب السؤال هون..."></textarea>
+    <div class="lbl">لمين السؤال؟</div>
+    <div class="opts" id="m-to"></div>
+    <div class="err" id="m-err"></div>
+    <div class="acts">
+      <button class="b1" id="m-now">اعرضه هلأ ⚡</button>
+      <button class="b2" id="m-add">ضيفه للأسئلة</button>
+      <button class="b3" id="m-cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GUESTS=[
+ {id:'mohammed',name:'MOHAMMED ALAYYAN',ar:'محمد العيان',title:'SR. GAME DEVELOPER',img:'p1.jpg',c:'#26bc57'},
+ {id:'marwan',name:'MARWAN MAHJOOB',ar:'مروان محجوب',title:'ART DEPARTMENT MANAGER',img:'p2.jpg',c:'#d32f6d'},
+ {id:'malik',name:'MALIK BAKEER',ar:'مالك بكير',title:'CO-FOUNDER · SHUSMO',img:'p3.jpg',c:'#ffc43d'}
+];
+// to: mohammed | marwan | malik | all   — vs:true = debate question
+const BASE=[
+ {to:'all',q:'كيف بتعرّف «اللعبة» بجملة وحدة؟'},
+ {to:'mohammed',q:'شو الفرق بين لعبة ممتعة ولعبة ناجحة؟'},
+ {to:'marwan',q:'قديش الشكل والرسم بيقرروا إذا اللاعب رح يكمل باللعبة؟'},
+ {to:'malik',q:'شو لعبة غيّرت نظرتك للألعاب؟ وليش؟'},
+ {to:'mohammed',q:'شو بتبحث عنه قبل ما تكتب أول سطر كود؟'},
+ {to:'marwan',q:'من وين بتجيب أفكار الستايل والرسم، بدون ما تنسخ؟'},
+ {to:'malik',q:'كيف بتدرس السوق قبل ما تقرر تعمل لعبة جديدة؟'},
+ {to:'all',q:'احكولنا عن غلطة بالبحث كلّفتكم وقت أو مصاري.'},
+ {to:'all',q:'إمتى الوقت الصح تفرجي لعبتك للناس؟'},
+ {to:'mohammed',q:'كيف بتفرّق بين الرأي المفيد والرأي اللي ما بيفيد؟'},
+ {to:'marwan',q:'في رأي على الرسم وجعك بالأول بس حسّن اللعبة؟'},
+ {to:'malik',q:'كشركة، كيف بتجمعوا آراء اللاعبين بعد ما تنزل اللعبة؟'},
+ {to:'all',q:'لو رجعتوا تبلّشوا من الصفر، شو أول مهارة بتتعلموها؟'},
+ {to:'mohammed',q:'شو المهارات التقنية اللي لازم يتقنها المطوّر المبتدئ؟'},
+ {to:'marwan',q:'شو اللي بيخلّي أعمال الرسّام المبتدئ تلفت نظرك؟'},
+ {to:'malik',q:'لما توظّف حدا، شو بتدوّر عليه غير الشهادة؟'},
+ {to:'mohammed',q:'كيف الذكاء الاصطناعي غيّر شغلك اليومي بالبرمجة؟'},
+ {to:'marwan',q:'الذكاء الاصطناعي رح يحلّ محل الرسّام، ولا رح يصير أداة بإيده؟'},
+ {to:'malik',q:'كشركة، هل بتوظّفوا أقل بسبب الذكاء الاصطناعي؟'},
+ {to:'all',q:'شو لازم يتعلم الطالب اليوم عشان يضل مطلوب بعد ٥ سنين؟'},
+ {to:'all',vs:true,q:'Unity ولا Unreal؟ كل واحد يختار طرف ويدافع عنه!'},
+ {to:'all',vs:true,q:'ألعاب موبايل ولا كمبيوتر وكونسول؟'},
+ {to:'all',vs:true,q:'طريقة اللعب أول ولا الرسم أول؟'},
+ {to:'all',vs:true,q:'مطوّر مستقل ولا ستوديو كبير؟'}
+];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let custom=store.get('ps_custom',[]);
+let used=store.get('ps_used',[]);
+let sound=store.get('ps_sound',true);
+let busy=false;
+const all=()=>BASE.map((x,i)=>({...x,key:'b'+i})).concat(custom.map((x,i)=>({...x,key:'c'+x.id})));
+function remaining(){return all().filter(x=>!used.includes(x.key))}
+function updCount(){const r=remaining().length;$('count').textContent=r?`ضايل ${r} سؤال`:'خلصت الأسئلة'}
+// guests
+$('guests').innerHTML=GUESTS.map(g=>`<div class="gst" id="g-${g.id}" style="--c:${g.c}"><div class="ph" style="background-image:url(${g.img})"></div><div class="nm">${g.name}</div><div class="ti">${g.title}</div></div>`).join('');
+const cards=GUESTS.map(g=>$('g-'+g.id));
+function light(ids){cards.forEach((c,i)=>c.classList.toggle('on',ids.includes(GUESTS[i].id)))}
+// audio
+let AC=null;
+function beep(f,d,type='square',v=.05){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function boom(){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*.5,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=AC.createBufferSource();s.buffer=b;const g=AC.createGain();g.gain.value=.35;s.connect(g).connect(AC.destination);s.start();beep(70,.4,'sine',.3)}catch(e){}}
+// lightning
+function boltPts(x0,y0,x1,y1,r){let p=[[x0,y0],[x1,y1]];for(let k=0;k<6;k++){const n=[p[0]];for(let i=0;i<p.length-1;i++){const[a,b]=p[i],[c,d]=p[i+1];n.push([(a+c)/2+(Math.random()*2-1)*r,(b+d)/2+(Math.random()*2-1)*r*.4],[c,d])}p=n;r*=.55}return p.map(q=>q.join(',')).join(' ')}
+function strike(targets){const W=innerWidth,H=innerHeight,fx=$('fx');fx.setAttribute('viewBox',`0 0 ${W} ${H}`);fx.setAttribute('width',W);fx.setAttribute('height',H);
+ let s='';targets.forEach(el=>{const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.4,c=getComputedStyle(el).getPropertyValue('--c');
+  for(let k=0;k<2;k++){const pts=boltPts(x+(Math.random()*2-1)*W*.25,-10,x,y,90);s+=`<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="14" opacity=".5" style="filter:drop-shadow(0 0 14px ${c})"/><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="4"/>`}});
+ fx.innerHTML=s;let n=0;const iv=setInterval(()=>{fx.style.opacity=(n%2?1:.2);if(++n>5){clearInterval(iv);fx.innerHTML='';fx.style.opacity=1}},55);
+ const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+ const a=$('app');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');boom()}
+// show a question with spin
+function present(item){
+ busy=true;$('next').disabled=true;const app=$('app');app.classList.remove('idle','idlemsg');
+ $('q').classList.remove('show');$('q').style.opacity=0;$('who').textContent='';
+ const target=item.to==='random'?GUESTS[Math.floor(Math.random()*3)].id:item.to;
+ const tIdx=target==='all'?-1:GUESTS.findIndex(g=>g.id===target);
+ const steps=14+Math.floor(Math.random()*3)+(tIdx>=0?0:0);let i=0,delay=60;let pos=Math.floor(Math.random()*3);
+ const finalPos=tIdx>=0?tIdx:null;
+ // ensure we land on target: compute total steps so that last pos == target
+ const total=finalPos===null?steps:steps+((finalPos-(pos+steps)%3)+3)%3;
+ (function tick(){pos=(pos+1)%3;light([GUESTS[pos].id]);beep(500+pos*120,.06);i++;
+  if(i<total){delay*=1.13;setTimeout(tick,delay)}else{setTimeout(()=>land(item,target),finalPos===null?160:120)}})();
+}
+function land(item,target){
+ const ids=target==='all'?GUESTS.map(g=>g.id):[target];light(ids);
+ const els=ids.map(id=>$('g-'+id));els.forEach(e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});strike(els);
+ const g=GUESTS.find(x=>x.id===target);
+ $('who').innerHTML=target==='all'?'سؤال للكل 👥':`سؤال لـ <span style="color:${g.c}">${g.ar}</span>`;
+ $('q').innerHTML=(item.vs?'<div><div class="tagvs">⚔️ مواجهة</div><br>':'<div>')+esc(item.q)+'</div>';
+ $('q').style.opacity=1;$('q').classList.add('show');
+ setTimeout(()=>{busy=false;$('next').disabled=false;$('next').textContent='السؤال التالي ⚡'},500)}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function next(){if(busy)return;const r=remaining();
+ if(!r.length){light([]);$('app').classList.add('idlemsg');$('who').textContent='';$('q').innerHTML='GAME OVER 🎉';$('q').style.opacity=1;$('next').textContent='إعادة الأسئلة ↺';$('next').onclick=()=>{reset();$('next').onclick=next};return}
+ const it=r[Math.floor(Math.random()*r.length)];used.push(it.key);store.set('ps_used',used);updCount();present(it)}
+function reset(){used=[];store.set('ps_used',used);updCount();$('app').classList.add('idle','idlemsg');light([]);$('who').textContent='';$('q').textContent='PRESS START';$('q').style.opacity=1;$('next').textContent='ابدأ ⚡';$('next').onclick=next}
+$('next').onclick=next;
+document.addEventListener('keydown',e=>{if($('modal').classList.contains('open'))return;if(e.code==='Space'||e.key==='ArrowLeft'||e.key==='Enter'){e.preventDefault();$('next').click()}});
+$('b-reset').onclick=()=>{if(busy)return;reset()};
+$('b-full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+function sndIcon(){$('b-snd').textContent=sound?'🔊':'🔇'}sndIcon();
+$('b-snd').onclick=()=>{sound=!sound;store.set('ps_sound',sound);sndIcon()};
+// modal
+const TO=[['mohammed','محمد'],['marwan','مروان'],['malik','مالك'],['all','الكل'],['random','عشوائي 🎰']];let mTo='random';
+$('m-to').innerHTML=TO.map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+function selTo(k){mTo=k;[...$('m-to').children].forEach(b=>b.classList.toggle('sel',b.dataset.k===k))}selTo('random');
+$('m-to').onclick=e=>{if(e.target.dataset.k)selTo(e.target.dataset.k)};
+$('b-add').onclick=()=>{$('m-q').value='';$('m-err').textContent='';selTo('random');$('modal').classList.add('open');setTimeout(()=>$('m-q').focus(),50)};
+$('m-cancel').onclick=()=>$('modal').classList.remove('open');
+function readQ(){const q=$('m-q').value.trim();if(!q){$('m-err').textContent='اكتب السؤال أول';return null}return q}
+$('m-add').onclick=()=>{const q=readQ();if(!q)return;custom.push({id:Date.now(),to:mTo,q});store.set('ps_custom',custom);updCount();$('modal').classList.remove('open')};
+$('m-now').onclick=()=>{const q=readQ();if(!q||busy)return;$('modal').classList.remove('open');present({to:mTo,q})};
+updCount();
+</script>
+</body>
+</html>
