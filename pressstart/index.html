@@ -114,40 +114,338 @@ const GUESTS=[
 ];
 // to: mohammed | marwan | malik | all   — vs:true = debate question
 const BASE=[
- {to:'all',q:'كيف بتعرّف «اللعبة» بجملة وحدة؟'},
- {to:'mohammed',q:'شو الفرق بين لعبة ممتعة ولعبة ناجحة؟'},
- {to:'marwan',q:'قديش الشكل والرسم بيقرروا إذا اللاعب رح يكمل باللعبة؟'},
- {to:'malik',q:'شو لعبة غيّرت نظرتك للألعاب؟ وليش؟'},
- {to:'mohammed',q:'شو بتبحث عنه قبل ما تكتب أول سطر كود؟'},
- {to:'marwan',q:'من وين بتجيب أفكار الستايل والرسم، بدون ما تنسخ؟'},
- {to:'malik',q:'كيف بتدرس السوق قبل ما تقرر تعمل لعبة جديدة؟'},
- {to:'all',q:'احكولنا عن غلطة بالبحث كلّفتكم وقت أو مصاري.'},
- {to:'all',q:'إمتى الوقت الصح تفرجي لعبتك للناس؟'},
- {to:'mohammed',q:'كيف بتفرّق بين الرأي المفيد والرأي اللي ما بيفيد؟'},
- {to:'marwan',q:'في رأي على الرسم وجعك بالأول بس حسّن اللعبة؟'},
- {to:'malik',q:'كشركة، كيف بتجمعوا آراء اللاعبين بعد ما تنزل اللعبة؟'},
- {to:'all',q:'لو رجعتوا تبلّشوا من الصفر، شو أول مهارة بتتعلموها؟'},
- {to:'mohammed',q:'شو المهارات التقنية اللي لازم يتقنها المطوّر المبتدئ؟'},
- {to:'marwan',q:'شو اللي بيخلّي أعمال الرسّام المبتدئ تلفت نظرك؟'},
- {to:'malik',q:'لما توظّف حدا، شو بتدوّر عليه غير الشهادة؟'},
- {to:'mohammed',q:'كيف الذكاء الاصطناعي غيّر شغلك اليومي بالبرمجة؟'},
- {to:'marwan',q:'الذكاء الاصطناعي رح يحلّ محل الرسّام، ولا رح يصير أداة بإيده؟'},
- {to:'malik',q:'كشركة، هل بتوظّفوا أقل بسبب الذكاء الاصطناعي؟'},
- {to:'all',q:'شو لازم يتعلم الطالب اليوم عشان يضل مطلوب بعد ٥ سنين؟'},
- {to:'all',vs:true,q:'Unity ولا Unreal؟ كل واحد يختار طرف ويدافع عنه!'},
- {to:'all',vs:true,q:'ألعاب موبايل ولا كمبيوتر وكونسول؟'},
- {to:'all',vs:true,q:'طريقة اللعب أول ولا الرسم أول؟'},
- {to:'all',vs:true,q:'مطوّر مستقل ولا ستوديو كبير؟'}
+{
+"to": "mohammed",
+"t": "",
+"q": "شو الفرق بين لعبة ممتعة ولعبة ناجحة؟"
+},
+{
+"to": "mohammed",
+"t": "",
+"q": "شو بتبحث عنه قبل ما تكتب أول سطر كود؟"
+},
+{
+"to": "mohammed",
+"t": "",
+"q": "كيف بتفرّق بين الرأي المفيد والرأي اللي ما بيفيد؟"
+},
+{
+"to": "mohammed",
+"t": "",
+"q": "شو المهارات التقنية اللي لازم يتقنها المطوّر المبتدئ؟"
+},
+{
+"to": "mohammed",
+"t": "",
+"q": "كيف الذكاء الاصطناعي غيّر شغلك اليومي بالبرمجة؟"
+},
+{
+"to": "mohammed",
+"t": "story",
+"q": "شو أغرب أو أغبى «bug» صادفك بلعبة؟"
+},
+{
+"to": "mohammed",
+"t": "vs",
+"q": "C# ولا C++؟ دافع عن جوابك!"
+},
+{
+"to": "mohammed",
+"t": "fast",
+"q": "أكثر إشي بيعصّبك بكود غيرك؟"
+},
+{
+"to": "mohammed",
+"t": "challenge",
+"q": "اشرح شو يعني «Game Loop» لطفل عمره ١٠ سنين."
+},
+{
+"to": "mohammed",
+"t": "",
+"q": "كم مرة رميت مشروع وبلّشت من جديد؟ وليش؟"
+},
+{
+"to": "mohammed",
+"t": "story",
+"q": "احكيلنا عن «deadline» ما نمت الليلة اللي قبله."
+},
+{
+"to": "mohammed",
+"t": "",
+"q": "شو أول لعبة برمجتها؟ وكيف كان شكلها؟"
+},
+{
+"to": "mohammed",
+"t": "hot",
+"q": "هل لازم مطوّر الألعاب يكون شاطر بالرياضيات؟"
+},
+{
+"to": "mohammed",
+"t": "fast",
+"q": "شو الأداة اللي ما بتستغني عنها بشغلك؟"
+},
+{
+"to": "marwan",
+"t": "",
+"q": "قديش الشكل والرسم بيقرروا إذا اللاعب رح يكمل باللعبة؟"
+},
+{
+"to": "marwan",
+"t": "",
+"q": "من وين بتجيب أفكار الستايل والرسم، بدون ما تنسخ؟"
+},
+{
+"to": "marwan",
+"t": "",
+"q": "في رأي على رسمك وجعك بالأول بس حسّن اللعبة؟"
+},
+{
+"to": "marwan",
+"t": "",
+"q": "شو اللي بيخلّي أعمال الرسّام المبتدئ تلفت نظرك؟"
+},
+{
+"to": "marwan",
+"t": "",
+"q": "الذكاء الاصطناعي رح يحلّ محل الرسّام، ولا رح يصير أداة بإيده؟"
+},
+{
+"to": "marwan",
+"t": "vs",
+"q": "Pixel Art ولا 3D؟"
+},
+{
+"to": "marwan",
+"t": "challenge",
+"q": "صمّم شخصية لعبة لأستاذ جامعي… بثلاث كلمات بس!"
+},
+{
+"to": "marwan",
+"t": "story",
+"q": "تصميم اشتغلت عليه كثير وانرفض بالآخر؟"
+},
+{
+"to": "marwan",
+"t": "hot",
+"q": "لعبة شكلها حلو كثير بس اللعب فيها ممل… بتنجح؟"
+},
+{
+"to": "marwan",
+"t": "",
+"q": "كيف بتخلّي اللاعب يعرف لعبتك من صورة وحدة؟"
+},
+{
+"to": "marwan",
+"t": "fast",
+"q": "أكثر لعبة رسمها أثّر فيك؟"
+},
+{
+"to": "marwan",
+"t": "story",
+"q": "كيف بتشتغل مع المبرمجين بدون ما تصير مشاكل؟ 😅"
+},
+{
+"to": "marwan",
+"t": "hot",
+"q": "هل الرسّام لازم يعرف يبرمج شوي؟"
+},
+{
+"to": "marwan",
+"t": "",
+"q": "شو أكثر غلطة بيعملها المبتدئين بالألوان والتصميم؟"
+},
+{
+"to": "malik",
+"t": "",
+"q": "شو لعبة غيّرت نظرتك للألعاب؟ وليش؟"
+},
+{
+"to": "malik",
+"t": "",
+"q": "كيف بتدرس السوق قبل ما تقرر تعمل لعبة جديدة؟"
+},
+{
+"to": "malik",
+"t": "",
+"q": "كشركة، كيف بتجمعوا آراء اللاعبين بعد ما تنزل اللعبة؟"
+},
+{
+"to": "malik",
+"t": "",
+"q": "لما توظّف حدا، شو بتدوّر عليه غير الشهادة؟"
+},
+{
+"to": "malik",
+"t": "",
+"q": "كشركة، هل صرتوا توظّفوا أقل بسبب الذكاء الاصطناعي؟"
+},
+{
+"to": "malik",
+"t": "story",
+"q": "شو أصعب لحظة مرّت عليك وانت بتأسس الشركة؟"
+},
+{
+"to": "malik",
+"t": "hot",
+"q": "هل صناعة الألعاب بالأردن إلها مستقبل حقيقي؟"
+},
+{
+"to": "malik",
+"t": "vs",
+"q": "لعبة مجانية مع إعلانات، ولا لعبة بتنباع؟"
+},
+{
+"to": "malik",
+"t": "",
+"q": "كيف بتعرف إنه الفكرة بتستاهل تصرف عليها مصاري؟"
+},
+{
+"to": "malik",
+"t": "challenge",
+"q": "معك ٣٠ ثانية: اقنع الجمهور يشتري لعبة مش موجودة!"
+},
+{
+"to": "malik",
+"t": "",
+"q": "لو طالب بدّه يفتح ستوديو صغير، شو أول ٣ خطوات؟"
+},
+{
+"to": "malik",
+"t": "",
+"q": "شو الغلطة اللي بتشوف الشركات الصغيرة بتعيدها دايمًا؟"
+},
+{
+"to": "malik",
+"t": "",
+"q": "كيف بتبني فريق وانت لسا ما عندك مصاري؟"
+},
+{
+"to": "malik",
+"t": "fast",
+"q": "الأهم بالشركة: الفكرة، الفريق، ولا التوقيت؟"
+},
+{
+"to": "all",
+"t": "",
+"q": "كيف بتعرّف «اللعبة» بجملة وحدة؟"
+},
+{
+"to": "all",
+"t": "story",
+"q": "احكولنا عن غلطة بالبحث كلّفتكم وقت أو مصاري."
+},
+{
+"to": "all",
+"t": "",
+"q": "إمتى الوقت الصح تفرجي لعبتك للناس؟"
+},
+{
+"to": "all",
+"t": "",
+"q": "لو رجعتوا تبلّشوا من الصفر، شو أول مهارة بتتعلموها؟"
+},
+{
+"to": "all",
+"t": "",
+"q": "شو لازم يتعلم الطالب اليوم عشان يضل مطلوب بعد ٥ سنين؟"
+},
+{
+"to": "all",
+"t": "vs",
+"q": "Unity ولا Unreal؟ كل واحد يختار طرف ويدافع عنه!"
+},
+{
+"to": "all",
+"t": "vs",
+"q": "ألعاب موبايل، ولا كمبيوتر وكونسول؟"
+},
+{
+"to": "all",
+"t": "vs",
+"q": "طريقة اللعب أول، ولا الرسم أول؟"
+},
+{
+"to": "all",
+"t": "vs",
+"q": "مطوّر مستقل، ولا ستوديو كبير؟"
+},
+{
+"to": "all",
+"t": "story",
+"q": "شو أول لعبة لعبتوها بحياتكم؟"
+},
+{
+"to": "all",
+"t": "fast",
+"q": "صِف شغلك بثلاث كلمات بس."
+},
+{
+"to": "all",
+"t": "fast",
+"q": "لعبة وحدة بتاخذها معك على جزيرة مهجورة؟"
+},
+{
+"to": "all",
+"t": "hot",
+"q": "لعبة مشهورة كثير بس بتشوفها مبالغ فيها؟"
+},
+{
+"to": "all",
+"t": "hot",
+"q": "لعبة ما حدا بيعرفها بس بتستاهل تشتهر؟"
+},
+{
+"to": "all",
+"t": "challenge",
+"q": "لو بدكم تعملوا لعبة عن جامعة العلوم التطبيقية، شو فكرتها؟"
+},
+{
+"to": "all",
+"t": "story",
+"q": "أغرب تعليق وصلكم من لاعب؟"
+},
+{
+"to": "all",
+"t": "",
+"q": "شو النصيحة اللي بتمنّيتوا حدا قالكم ياها وانتو طلاب؟"
+},
+{
+"to": "all",
+"t": "fast",
+"q": "قهوة ولا شاي وقت ضغط الشغل؟ ☕"
+},
+{
+"to": "all",
+"t": "hot",
+"q": "الألعاب بتضيّع الوقت، ولا بتعلّم؟"
+},
+{
+"to": "all",
+"t": "vs",
+"q": "بتحلّ المشكلة لحالك، ولا بتسأل فورًا؟"
+},
+{
+"to": "all",
+"t": "",
+"q": "لو معكم ميزانية مفتوحة، شو اللعبة اللي بتعملوها؟"
+},
+{
+"to": "all",
+"t": "challenge",
+"q": "كل واحد يقترح اسم للعبة الجاية تبعت النادي!"
+}
 ];
+const TAGS={vs:['⚔️ مواجهة','#d32f6d','#fff'],hot:['🔥 رأي جريء','#ff7a1a','#0b0d0b'],fast:['⚡ جواب سريع','#ffc43d','#0b0d0b'],story:['😂 قصة','#5fd8ff','#0b0d0b'],challenge:['🎮 تحدي','#26bc57','#0b0d0b'],aud:['🎤 سؤال من الجمهور','#ffffff','#0b0d0b']};
+const AUD_EVERY=4;
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let custom=store.get('ps_custom',[]);
 let used=store.get('ps_used',[]);
 let sound=store.get('ps_sound',true);
-let busy=false;
+let busy=false;let since=store.get('ps_since',0);
 const all=()=>BASE.map((x,i)=>({...x,key:'b'+i})).concat(custom.map((x,i)=>({...x,key:'c'+x.id})));
 function remaining(){return all().filter(x=>!used.includes(x.key))}
-function updCount(){const r=remaining().length;$('count').textContent=r?`ضايل ${r} سؤال`:'خلصت الأسئلة'}
+function updCount(){const r=remaining().length;$('count').textContent=r?`ضايل ${r} سؤال · 🎤 الجمهور بعد ${Math.max(0,AUD_EVERY-since)}`:'خلصت الأسئلة'}
 // guests
 $('guests').innerHTML=GUESTS.map(g=>`<div class="gst" id="g-${g.id}" style="--c:${g.c}"><div class="ph" style="background-image:url(${g.img})"></div><div class="nm">${g.name}</div><div class="ti">${g.title}</div></div>`).join('');
 const cards=GUESTS.map(g=>$('g-'+g.id));
@@ -170,28 +468,44 @@ function present(item){
  $('q').classList.remove('show');$('q').style.opacity=0;$('who').textContent='';
  const target=item.to==='random'?GUESTS[Math.floor(Math.random()*3)].id:item.to;
  const tIdx=target==='all'?-1:GUESTS.findIndex(g=>g.id===target);
- const steps=14+Math.floor(Math.random()*3)+(tIdx>=0?0:0);let i=0,delay=60;let pos=Math.floor(Math.random()*3);
+ const steps=14+Math.floor(Math.random()*3)+(tIdx>=0?0:0);let i=0,delay=50;let pos=Math.floor(Math.random()*3);
  const finalPos=tIdx>=0?tIdx:null;
  // ensure we land on target: compute total steps so that last pos == target
  const total=finalPos===null?steps:steps+((finalPos-(pos+steps)%3)+3)%3;
  (function tick(){pos=(pos+1)%3;light([GUESTS[pos].id]);beep(500+pos*120,.06);i++;
-  if(i<total){delay*=1.13;setTimeout(tick,delay)}else{setTimeout(()=>land(item,target),finalPos===null?160:120)}})();
+  if(i<total){delay*=1.1;setTimeout(tick,delay)}else{setTimeout(()=>land(item,target),finalPos===null?160:120)}})();
 }
 function land(item,target){
  const ids=target==='all'?GUESTS.map(g=>g.id):[target];light(ids);
  const els=ids.map(id=>$('g-'+id));els.forEach(e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});strike(els);
  const g=GUESTS.find(x=>x.id===target);
  $('who').innerHTML=target==='all'?'سؤال للكل 👥':`سؤال لـ <span style="color:${g.c}">${g.ar}</span>`;
- $('q').innerHTML=(item.vs?'<div><div class="tagvs">⚔️ مواجهة</div><br>':'<div>')+esc(item.q)+'</div>';
+ const T=TAGS[item.t||(item.vs?'vs':'')];$('q').innerHTML='<div>'+(T?`<div class="tagvs" style="background:${T[1]};color:${T[2]}">${T[0]}</div><br>`:'')+esc(item.q)+'</div>';
  $('q').style.opacity=1;$('q').classList.add('show');
  setTimeout(()=>{busy=false;$('next').disabled=false;$('next').textContent='السؤال التالي ⚡'},500)}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function next(){if(busy)return;const r=remaining();
  if(!r.length){light([]);$('app').classList.add('idlemsg');$('who').textContent='';$('q').innerHTML='GAME OVER 🎉';$('q').style.opacity=1;$('next').textContent='إعادة الأسئلة ↺';$('next').onclick=()=>{reset();$('next').onclick=next};return}
- const it=r[Math.floor(Math.random()*r.length)];used.push(it.key);store.set('ps_used',used);updCount();present(it)}
-function reset(){used=[];store.set('ps_used',used);updCount();$('app').classList.add('idle','idlemsg');light([]);$('who').textContent='';$('q').textContent='PRESS START';$('q').style.opacity=1;$('next').textContent='ابدأ ⚡';$('next').onclick=next}
+ if(since>=AUD_EVERY){since=0;store.set('ps_since',since);updCount();audience();return}
+ const it=r[Math.floor(Math.random()*r.length)];used.push(it.key);store.set('ps_used',used);since++;store.set('ps_since',since);updCount();present(it)}
+let audTo='all';
+function audience(){
+ const app=$('app');app.classList.remove('idle','idlemsg');light(GUESTS.map(g=>g.id));strike(GUESTS.map(g=>$('g-'+g.id)));
+ $('who').innerHTML='🎤 دور الجمهور!';
+ $('q').innerHTML=`<div style="width:min(1000px,90vw)"><div style="margin-bottom:2vh">مين عنده سؤال للضيوف؟ ارفع إيدك ✋</div>
+ <input id="aud-in" placeholder="اكتب سؤال الجمهور هون (اختياري)..." style="width:100%;font:800 2.8vh Cairo;padding:1.4vh;background:#0b0d0b;color:#fff;border:3px solid #ffc43d;text-align:center">
+ <div class="opts" id="aud-to" style="justify-content:center;margin-top:1.6vh"></div>
+ <button class="b2" id="aud-go" style="margin-top:1.6vh;font:900 2.4vh Cairo;padding:1.2vh 3vw;border:0;cursor:pointer">اعرض السؤال ⚡</button></div>`;
+ $('q').style.opacity=1;$('q').classList.remove('show');void $('q').offsetWidth;$('q').classList.add('show');
+ $('aud-to').innerHTML=TO.map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+ const sel=k=>{audTo=k;[...$('aud-to').children].forEach(b=>b.classList.toggle('sel',b.dataset.k===k))};sel('all');
+ $('aud-to').onclick=e=>{if(e.target.dataset.k)sel(e.target.dataset.k)};
+ $('aud-go').onclick=()=>{const q=$('aud-in').value.trim();if(!q){$('aud-in').focus();return}present({to:audTo,q,t:'aud'})};
+ $('aud-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('aud-go').click()}});
+ $('next').textContent='السؤال التالي ⚡'}
+function reset(){used=[];store.set('ps_used',used);since=0;store.set('ps_since',0);updCount();$('app').classList.add('idle','idlemsg');light([]);$('who').textContent='';$('q').textContent='PRESS START';$('q').style.opacity=1;$('next').textContent='ابدأ ⚡';$('next').onclick=next}
 $('next').onclick=next;
-document.addEventListener('keydown',e=>{if($('modal').classList.contains('open'))return;if(e.code==='Space'||e.key==='ArrowLeft'||e.key==='Enter'){e.preventDefault();$('next').click()}});
+document.addEventListener('keydown',e=>{if($('modal').classList.contains('open'))return;if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.code==='Space'||e.key==='ArrowLeft'||e.key==='Enter'){e.preventDefault();$('next').click()}});
 $('b-reset').onclick=()=>{if(busy)return;reset()};
 $('b-full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 function sndIcon(){$('b-snd').textContent=sound?'🔊':'🔇'}sndIcon();
