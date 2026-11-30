@@ -447,7 +447,7 @@ const all=()=>BASE.map((x,i)=>({...x,key:'b'+i})).concat(custom.map((x,i)=>({...
 function remaining(){return all().filter(x=>!used.includes(x.key))}
 function updCount(){const r=remaining().length;$('count').textContent=r?`ضايل ${r} سؤال · 🎤 الجمهور بعد ${Math.max(0,AUD_EVERY-since)}`:'خلصت الأسئلة'}
 // guests
-$('guests').innerHTML=GUESTS.map(g=>`<div class="gst" id="g-${g.id}" style="--c:${g.c}"><div class="ph" style="background-image:url(${g.img})"></div><div class="nm">${g.name}</div><div class="ti">${g.title}</div></div>`).join('');
+$('guests').innerHTML=GUESTS.map(g=>`<div class="gst" id="g-${g.id}" style="--c:${g.c}"><div class="ph" style="background-image:url(${g.img})"></div><div class="nm">${g.name}</div><div class="ar" style="font-weight:900;font-size:2.6vh;color:#fff">${g.ar}</div><div class="ti">${g.title}</div></div>`).join('');
 const cards=GUESTS.map(g=>$('g-'+g.id));
 function light(ids){cards.forEach((c,i)=>c.classList.toggle('on',ids.includes(GUESTS[i].id)))}
 // audio
